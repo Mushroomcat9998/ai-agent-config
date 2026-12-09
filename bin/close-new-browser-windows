@@ -1,0 +1,51 @@
+#!/usr/bin/env -S uv run --quiet --script
+# /// script
+# requires-python = ">=3.9"
+# dependencies = ["python-xlib>=0.33"]
+# ///
+"""Run a command, then close the Firefox windows it opened (X11 only).
+
+Usage: close-new-browser-windows <command> [args...]
+Example: close-new-browser-windows uvx ... snow sql --authenticator externalbrowser ...
+
+Only windows that did not exist before the command started are closed, so existing
+browser windows are never touched. The command's exit code is passed through.
+"""
+import subprocess
+import sys
+import time
+
+from Xlib import X, display, protocol
+
+d = display.Display()
+root = d.screen().root
+CLIENT_LIST = d.intern_atom("_NET_CLIENT_LIST")
+CLOSE = d.intern_atom("_NET_CLOSE_WINDOW")
+
+
+def firefox_windows():
+    prop = root.get_full_property(CLIENT_LIST, X.AnyPropertyType)
+    ids = set(prop.value) if prop else set()
+    found = set()
+    for wid in ids:
+        try:
+            cls = d.create_resource_object("window", wid).get_wm_class() or ()
+        except Exception:
+            continue
+        if any("firefox" in c.lower() for c in cls):
+            found.add(wid)
+    return found
+
+
+before = firefox_windows()
+rc = subprocess.call(sys.argv[1:])
+time.sleep(1)  # let the SSO callback page finish rendering
+
+for wid in firefox_windows() - before:
+    win = d.create_resource_object("window", wid)
+    ev = protocol.event.ClientMessage(
+        window=win, client_type=CLOSE, data=(32, [X.CurrentTime, 1, 0, 0, 0])
+    )
+    root.send_event(ev, event_mask=X.SubstructureRedirectMask | X.SubstructureNotifyMask)
+d.flush()
+sys.exit(rc)
