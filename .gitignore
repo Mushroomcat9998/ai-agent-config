@@ -1,2 +1,4 @@
 *.bak.*
 .DS_Store
+skills/web-recon/domains/*
+!skills/web-recon/domains/_template.md

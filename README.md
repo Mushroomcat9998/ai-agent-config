@@ -1,6 +1,6 @@
 # ai-agent-config
 
-One setup for Claude Code, Codex and OpenCode: three skills, a shared set of coding principles, and a small installer that wires each agent to them. Nothing here is specific to one project or company.
+One setup for Claude Code, Codex and OpenCode: four skills, a shared set of coding principles, and a small installer that wires each agent to them. Nothing here is specific to one project or company.
 
 ## What is inside
 
@@ -9,6 +9,7 @@ One setup for Claude Code, Codex and OpenCode: three skills, a shared set of cod
 | `skills/ship-feature` | Request or issue to plan (STOP for approval), then implement, review, fix, verify and write delivery drafts. Multi-phase plans run one plan phase per session. |
 | `skills/ship-changes` | Existing code or a received review: `resolve`, `review` or `respond` mode, inferred from a short request. Shares its core with `ship-feature`. |
 | `skills/verify-issues` | Verify issue or ticket outcomes with evidence, dry-run fixes or tracker updates, decide what can close. |
+| `skills/web-recon` | Fetch and research public web content, escalating from curl to a real browser to hidden APIs. Per-site notes live in `skills/web-recon/domains/` and stay local (gitignored); only the template is tracked. |
 | `guidelines/coding-principles.md` | The [Karpathy coding guidelines](https://github.com/multica-ai/andrej-karpathy-skills/blob/main/CLAUDE.md) verbatim, plus a short list of overrides. |
 | `bin/close-new-browser-windows` | Runs a command, then closes the Firefox windows it opened (useful for browser based SSO logins). X11 only, needs `uv`. |
 
