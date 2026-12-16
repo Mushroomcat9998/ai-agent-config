@@ -104,7 +104,7 @@ Pick the tier by the role of the step, not by habit.
 
 | Tier | Steps | Claude Code | Codex | OpenCode |
 |---|---|---|---|---|
-| **Large** | draft plan, review plan, code review, second-look verification of contested findings, evaluate/benchmark, deciding what to verify | `opus` | gpt-6.2-astra, gpt-6.1-sol | a configured model the user names |
+| **Large** | draft plan, review plan, code review, second-look verification of contested findings, evaluate/benchmark, deciding what to verify | `opus` | gpt-6.3-astra, gpt-6.1-sol | a configured model the user names |
 | **Small** | implement, apply fixes, run tests, run lint, write and run verify/dry-run, collect result notes, write the Phase 7 artifacts | `sonnet` | gpt-6.1-terra | a configured model the user names |
 
 Rules:
